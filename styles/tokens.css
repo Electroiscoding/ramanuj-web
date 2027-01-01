@@ -1,0 +1,106 @@
+:root {
+  --bg-void: #000000;
+  --bg-surface: #070709;
+  --bg-plate: #0d0d10;
+  --bg-header: rgba(0, 0, 0, 0.85);
+
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --border-pill: #ffffff;
+  --border-ghost: #5a5a5f;
+
+  --ink-primary: #ffffff;
+  --ink-cool: #f0f0fa;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --ink-dim: #52525b;
+
+  --accent-telemetry: #e87a35;
+  --accent-telemetry-dim: rgba(232, 122, 53, 0.14);
+  --accent-telemetry-border: rgba(232, 122, 53, 0.35);
+  --accent-verified: #34d399;
+  --accent-verified-dim: rgba(52, 211, 153, 0.12);
+
+  --font-display: "Barlow Semi Condensed", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --header-h: 64px;
+  --safe-top: 88px;
+  --container-max: 1360px;
+  --ease-aerospace: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-telemetry);
+  outline-offset: 3px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

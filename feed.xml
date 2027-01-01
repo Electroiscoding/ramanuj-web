@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Ramanuj Game Engine — Mission Updates</title>
+    <link>https://github.com/Electroiscoding/ramanuj</link>
+    <description>Live engineering dispatches, Track 3.3 GPU-driven rendering progress, and C11 engine releases.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 16:50:43 +0000</lastBuildDate>
+    <item>
+      <title>[T3.3-A] GPU-Driven Pipeline &amp; Production Rendering Foundation</title>
+      <link>https://github.com/Electroiscoding/ramanuj</link>
+      <guid isPermaLink="false">t3-3-a</guid>
+      <pubDate>2027-01-01T00:00:00Z</pubDate>
+      <description>O(1) TLSF VRAM allocator, sync2 Render Graph barriers, SDL3 Wayland/X11 &amp; Qt6 QVulkanInstance swapchains, and zero-readback GPU VFX indirect draw verified.</description>
+    </item>
+    <item>
+      <title>[ENG-011] Eliminate Synchronous Blit Wait Fence &amp; Complete Dynamic Rendering</title>
+      <link>https://github.com/Electroiscoding/ramanuj</link>
+      <guid isPermaLink="false">eng-011</guid>
+      <pubDate>2027-01-01T00:00:00Z</pubDate>
+      <description>Native windowed presentation verified on SDL3 and Qt6 Wayland; remaining P1 work removes the synchronous blit wait fence and migrates main_rp/shadow_rp to vkCmdBeginRendering.</description>
+    </item>
+    <item>
+      <title>[T3.2] Digital Human Pipeline &amp; 9/9 Final Integration Gate</title>
+      <link>https://github.com/Electroiscoding/ramanuj</link>
+      <guid isPermaLink="false">t3-2</guid>
+      <pubDate>2026-12-29T00:00:00Z</pubDate>
+      <description>Sparse morph targets, FACS + correctives, cross-rig retargeting, PBD cloth/hair, #usda 1.0 &amp; DNA v2/JSON import, GPU morph compute, skin SSS, eye refraction, and Marschner hair.</description>
+    </item>
+    <item>
+      <title>[T3.1] Sequencer &amp; Cutscene Editor (14/14 Hardened)</title>
+      <link>https://github.com/Electroiscoding/ramanuj</link>
+      <guid isPermaLink="false">t3-1</guid>
+      <pubDate>2026-12-29T00:00:00Z</pubDate>
+      <description>8 track types, Bezier/cubic curves, RSEQ v2 CRC-32 codec, runtime anim/FACS/audio/VFX bridges, 64-snapshot Undo/Redo, CurveEditorWidget, and Preview Cam override.</description>
+    </item>
+    <item>
+      <title>[PHYSICS B3] Coupled 3x3/2x2 Joint Solvers, XPBD, AVL DBVT &amp; Ackermann Vehicles</title>
+      <link>https://github.com/Electroiscoding/ramanuj</link>
+      <guid isPermaLink="false">eng-001-003</guid>
+      <pubDate>2027-01-01T00:00:00Z</pubDate>
+      <description>Closed ENG-001, ENG-002, and ENG-003: coupled double-precision block solvers, warm-starting, XPBD compliance, AVL-balanced DBVT (10k bodies, h=16), and zero-alloc debug draw.</description>
+    </item>
+    <item>
+      <title>[B4 AUDIO] HRTF Binaural Audio, RFC 9639 FLAC/OGG &amp; PipeWire/ALSA Threads</title>
+      <link>https://github.com/Electroiscoding/ramanuj</link>
+      <guid isPermaLink="false">t2-7-b4</guid>
+      <pubDate>2027-01-01T00:00:00Z</pubDate>
+      <description>Closed ENG-022: Woodworth ITD + Brown-Duda head-shadowing HRTF, lock-free SPSC ring buffer, C11 atomic seqlock, PipeWire-Pulse &amp; ALSA backends, and physics occlusion bridge.</description>
+    </item>
+    <item>
+      <title>[52f9542] physics(b3): coupled 3x3/2x2 solvers, XPBD, AVL DBVT, Ackermann/drivetrain, debug draw &amp; deep-audit fixes</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/52f9542</link>
+      <guid isPermaLink="false">commit-52f9542</guid>
+      <pubDate>2027-01-01T00:00:00Z</pubDate>
+      <description>Commit 52f9542 by Beeta-inc on 2027-01-01. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[ffbb7e1] B4 Audio: fix deep-audit findings (HRTF, C11 seqlock, FLAC UB, WAV, device races)</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/ffbb7e1</link>
+      <guid isPermaLink="false">commit-ffbb7e1</guid>
+      <pubDate>2027-01-01T00:00:00Z</pubDate>
+      <description>Commit ffbb7e1 by Beeta-inc on 2027-01-01. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[597c50a] B4 Audio WIP: HRTF, FLAC/OGG codecs &amp; streaming, ring buffer, PipeWire-Pulse/ALSA threads, occlusion bridge</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/597c50a</link>
+      <guid isPermaLink="false">commit-597c50a</guid>
+      <pubDate>2026-12-31T00:00:00Z</pubDate>
+      <description>Commit 597c50a by Beeta-inc on 2026-12-31. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[d24f245] Fix B1/B2/module audit findings: enum ABI, DDC scan/evict, glTF rollback/pruning, brush f64, try_destroy</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/d24f245</link>
+      <guid isPermaLink="false">commit-d24f245</guid>
+      <pubDate>2026-12-31T00:00:00Z</pubDate>
+      <description>Commit d24f245 by Beeta-inc on 2026-12-31. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[fdaec51] Phase B (B1+B2 limitation closure): cross-session DDC LRU, BC1_RGB, sub-asset pruning, O(N) compaction, terrain pager &amp; sculpting brush</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/fdaec51</link>
+      <guid isPermaLink="false">commit-fdaec51</guid>
+      <pubDate>2026-12-31T00:00:00Z</pubDate>
+      <description>Commit fdaec51 by Beeta-inc on 2026-12-31. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[7f5bd74] Phase B (B2): add terrain payloads, sector deltas, in-flight reservations, floating origin, bridge, and audit fixes</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/7f5bd74</link>
+      <guid isPermaLink="false">commit-7f5bd74</guid>
+      <pubDate>2026-12-31T00:00:00Z</pubDate>
+      <description>Commit 7f5bd74 by Beeta-inc on 2026-12-31. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[19eb3a2] Phase B (B1 hardening): add BC1/3/4/5/7 encoders, KTX2 DFD/ZLIB/alignment, editor DB/DDC/async glTF, and fix audit findings</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/19eb3a2</link>
+      <guid isPermaLink="false">commit-19eb3a2</guid>
+      <pubDate>2026-12-31T00:00:00Z</pubDate>
+      <description>Commit 19eb3a2 by Beeta-inc on 2026-12-31. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[4acbaee] Phase B (Order 2): add .rmjtex v2/KTX2, DDC cache, asset dependency/provenance DB, and async import queue</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/4acbaee</link>
+      <guid isPermaLink="false">commit-4acbaee</guid>
+      <pubDate>2026-12-31T00:00:00Z</pubDate>
+      <description>Commit 4acbaee by Beeta-inc on 2026-12-31. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[d44d6a8] Finish PA-008 cleanup safety and ENG-010 editor multi-asset glTF scene cooking</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/d44d6a8</link>
+      <guid isPermaLink="false">commit-d44d6a8</guid>
+      <pubDate>2026-12-31T00:00:00Z</pubDate>
+      <description>Commit d44d6a8 by Beeta-inc on 2026-12-31. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[31c3861] Phase B (0-1): propagate PA-008 cleanup errors and add multi-primitive glTF scene import (ENG-010)</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/31c3861</link>
+      <guid isPermaLink="false">commit-31c3861</guid>
+      <pubDate>2026-12-30T00:00:00Z</pubDate>
+      <description>Commit 31c3861 by Beeta-inc on 2026-12-30. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[f18118c] Phase A Batches 2-4: harden hot-reload, sequencer, editor, physics, world, assets, anim, human, audio, AI, and VFX (PA-008..PA-022)</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/f18118c</link>
+      <guid isPermaLink="false">commit-f18118c</guid>
+      <pubDate>2026-12-30T00:00:00Z</pubDate>
+      <description>Commit f18118c by Beeta-inc on 2026-12-30. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[1007cf9] Phase A Batch 1: fix core/jobs/ecs/reflect/assets/usda P0 &amp; P1 memory/safety bugs</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/1007cf9</link>
+      <guid isPermaLink="false">commit-1007cf9</guid>
+      <pubDate>2026-12-30T00:00:00Z</pubDate>
+      <description>Commit 1007cf9 by Beeta-inc on 2026-12-30. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[aa325cc] T3.3-A: fix Qt6 Wayland QWindow swapchain lifecycle and surface teardown ordering</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/aa325cc</link>
+      <guid isPermaLink="false">commit-aa325cc</guid>
+      <pubDate>2026-12-29T00:00:00Z</pubDate>
+      <description>Commit aa325cc by Beeta-inc on 2026-12-29. Verified in local repository history.</description>
+    </item>
+    <item>
+      <title>[7407dc6] T3.3-A: validate SDL3 swapchain on Wayland/X11 and fix acquire barrier stage</title>
+      <link>https://github.com/Electroiscoding/ramanuj/commit/7407dc6</link>
+      <guid isPermaLink="false">commit-7407dc6</guid>
+      <pubDate>2026-12-29T00:00:00Z</pubDate>
+      <description>Commit 7407dc6 by Beeta-inc on 2026-12-29. Verified in local repository history.</description>
+    </item>
+  </channel>
+</rss>

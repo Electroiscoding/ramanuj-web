@@ -1,0 +1,240 @@
+{
+  "generated_at": "2027-01-01T16:50:43Z",
+  "identity": {
+    "name": "Ramanuj",
+    "org": "Beeta-inc / XERV",
+    "language": "C11",
+    "platform": "Linux-first",
+    "graphics": "Vulkan-first",
+    "editor": "C++20 / Qt6 Widgets",
+    "license": "GPL-3.0",
+    "fork_url": "https://github.com/Electroiscoding/ramanuj",
+    "upstream_url": "https://github.com/Beeta-inc/ramanuj",
+    "compiler_flags": "-std=c11 -Wall -Wextra -Wshadow -Wpedantic -Wstrict-prototypes -Wmissing-prototypes -Wcast-align -Wformat=2 -Werror"
+  },
+  "metrics": {
+    "total_files": 202,
+    "total_loc": 91133,
+    "c11_headers": 58,
+    "shaders": 15,
+    "tests": 45,
+    "tools": 4,
+    "tracks_completed": 20,
+    "tracks_total": 21,
+    "latest_commit": "52f9542"
+  },
+  "scale_matrix": [
+    {
+      "dir": "include/",
+      "files": 58,
+      "loc": 9123
+    },
+    {
+      "dir": "src/",
+      "files": 71,
+      "loc": 56894
+    },
+    {
+      "dir": "editor/",
+      "files": 9,
+      "loc": 4176
+    },
+    {
+      "dir": "shaders/",
+      "files": 15,
+      "loc": 1392
+    },
+    {
+      "dir": "tests/",
+      "files": 45,
+      "loc": 18770
+    },
+    {
+      "dir": "tools/",
+      "files": 4,
+      "loc": 778
+    }
+  ],
+  "presets": [
+    {
+      "id": "headless",
+      "label": "GCC Headless (No Vulkan)",
+      "configure": "cmake --preset headless",
+      "build": "cmake --build --preset headless -j6",
+      "test": "ctest --preset headless --output-on-failure",
+      "notes": "Zero Vulkan/Qt dependencies. Pure C11 simulation runtime."
+    },
+    {
+      "id": "dev",
+      "label": "GCC Debug",
+      "configure": "cmake --preset dev",
+      "build": "cmake --build --preset dev -j6",
+      "test": "ctest --preset dev --output-on-failure",
+      "notes": "Full debug symbols with Vulkan renderer and Qt6 editor."
+    },
+    {
+      "id": "release",
+      "label": "GCC Release",
+      "configure": "cmake --preset release",
+      "build": "cmake --build --preset release -j6",
+      "test": "ctest --preset release --output-on-failure",
+      "notes": "Optimized build used for CPU/GPU empirical benchmarks."
+    },
+    {
+      "id": "clang",
+      "label": "Clang Debug",
+      "configure": "cmake --preset clang",
+      "build": "cmake --build --preset clang -j6",
+      "test": "ctest --preset clang --output-on-failure",
+      "notes": "Strict C11 verification under Clang + clang++."
+    },
+    {
+      "id": "asan",
+      "label": "ASan + UBSan",
+      "configure": "cmake --preset asan",
+      "build": "cmake --build --preset asan -j6",
+      "test": "ctest --preset asan --output-on-failure",
+      "notes": "AddressSanitizer and UndefinedBehaviorSanitizer zero-leak gate."
+    },
+    {
+      "id": "tsan",
+      "label": "ThreadSanitizer",
+      "configure": "cmake --preset tsan",
+      "build": "cmake --build --preset tsan -j6",
+      "test": "ctest --preset tsan --output-on-failure",
+      "notes": "Zero-data-race verification across job pool, crowd, and audio threads."
+    }
+  ],
+  "tools": [
+    {
+      "name": "rmj_headless_server",
+      "file": "tools/rmj_headless_server.c",
+      "role": "Dedicated zero-GPU/zero-Qt headless simulation server executable."
+    },
+    {
+      "name": "rmj_ai_bench",
+      "file": "tools/rmj_ai_bench.c",
+      "role": "1024-poly NavMesh A* + 512/1024-agent 4-LOD Jacobi crowd benchmark (3.73x @ 6w)."
+    },
+    {
+      "name": "rmj_anim_bench",
+      "file": "tools/rmj_anim_bench.c",
+      "role": "64-bone rig, 256-character parallel Animation Graph & IK benchmark (3.79 ms @ 6w)."
+    },
+    {
+      "name": "rmj_physics_bench",
+      "file": "tools/rmj_physics_bench.c",
+      "role": "AVL DBVT broadphase & 1k/4k/10k body simulation & raycast scaling benchmark."
+    }
+  ],
+  "editor_files": [
+    "FacialRigPanel.cpp",
+    "FacialRigPanel.hpp",
+    "MainWindow.cpp",
+    "MainWindow.hpp",
+    "SequencerPanel.cpp",
+    "SequencerPanel.hpp",
+    "ViewportWidget.cpp",
+    "ViewportWidget.hpp",
+    "main.cpp"
+  ],
+  "subsystems": [
+    "ai",
+    "ai_runtime",
+    "anim_physics",
+    "animation",
+    "assets",
+    "audio",
+    "core",
+    "ecs",
+    "editor",
+    "human",
+    "jobs",
+    "module",
+    "physics",
+    "platform",
+    "render",
+    "runtime",
+    "sequencer",
+    "serialize",
+    "vfx",
+    "world"
+  ],
+  "shaders": [
+    {
+      "file": "eye_refract.frag",
+      "stage": "FRAGMENT",
+      "purpose": "Snell-refraction cornea/iris ocular shader (64B std140 params)"
+    },
+    {
+      "file": "hair_marschner.frag",
+      "stage": "FRAGMENT",
+      "purpose": "Marschner physically-based hair reflectance model"
+    },
+    {
+      "file": "hair_strand.tesc",
+      "stage": "TESSELLATION CTRL",
+      "purpose": "Catmull-Rom quad-patch hair tessellation control"
+    },
+    {
+      "file": "hair_strand.tese",
+      "stage": "TESSELLATION EVAL",
+      "purpose": "Catmull-Rom spline evaluation for hair strand geometry"
+    },
+    {
+      "file": "hair_strand.vert",
+      "stage": "VERTEX",
+      "purpose": "GPU hair strand control-point vertex input stage"
+    },
+    {
+      "file": "morph_eval.comp",
+      "stage": "COMPUTE",
+      "purpose": "Vertex-CSR sparse morph target evaluator over 96B rmj_vertex"
+    },
+    {
+      "file": "pbr.frag",
+      "stage": "FRAGMENT",
+      "purpose": "Textured PBR + 4-cascade CSM shadows + ACES tone mapping"
+    },
+    {
+      "file": "pbr.vert",
+      "stage": "VERTEX",
+      "purpose": "Standard PBR vertex stage with TBN basis & world-space transforms"
+    },
+    {
+      "file": "shadow.vert",
+      "stage": "VERTEX",
+      "purpose": "Cascaded shadow map depth pass vertex shader"
+    },
+    {
+      "file": "skin_sss.frag",
+      "stage": "FRAGMENT",
+      "purpose": "Pre-integrated subsurface scattering (SSS) skin shader"
+    },
+    {
+      "file": "skinned_pbr.vert",
+      "stage": "VERTEX",
+      "purpose": "SSBO arbitrary-bone skeletal skinning for PBR pass"
+    },
+    {
+      "file": "skinned_shadow.vert",
+      "stage": "VERTEX",
+      "purpose": "SSBO skeletal skinning for CSM shadow depth pass"
+    },
+    {
+      "file": "vfx_draw.frag",
+      "stage": "FRAGMENT",
+      "purpose": "Indirect GPU particle fragment shading"
+    },
+    {
+      "file": "vfx_draw.vert",
+      "stage": "VERTEX",
+      "purpose": "Zero-readback indirect billboard vertex pull from VRAM SSBO"
+    },
+    {
+      "file": "vfx_sim.comp",
+      "stage": "COMPUTE",
+      "purpose": "GPU particle sim with 3-octave curl noise, forces & alive compaction"
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAMANUJ — C11 Vulkan-First Real-Time Game Engine</title>
+  <meta name="description" content="Ramanuj is a C11, Linux-first, Vulkan-first real-time game engine built around strict modular architecture, data-driven pipelines, and hardware-scalable rendering.">
+  <meta property="og:title" content="RAMANUJ — Real-Time Simulation Without Abstraction Tax">
+  <meta property="og:description" content="C11 core + stable C ABI, Vulkan-first render graph, headless-first simulation, and Track 3.3 GPU-driven rendering.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Ramanuj Mission Updates" href="./feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand-link" data-tab-link="overview" aria-label="Ramanuj Home">
+        <img src="./assets/wordmark.svg" alt="RAMANUJ" class="brand-wordmark">
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <button class="nav-tab is-active" data-tab="overview">OVERVIEW</button>
+        <button class="nav-tab" data-tab="updates">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>UPDATES</span>
+          <span class="nav-badge-tag">T3.3-A</span>
+        </button>
+        <button class="nav-tab" data-tab="architecture">ARCHITECTURE</button>
+        <button class="nav-tab" data-tab="subsystems">SUBSYSTEMS</button>
+        <button class="nav-tab" data-tab="media">MEDIA</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/Electroiscoding/ramanuj" target="_blank" rel="noopener noreferrer" class="header-ext">GITHUB ↗</a>
+        <button class="menu-trigger" id="menu-trigger" aria-label="Open navigation drawer" aria-expanded="false" aria-controls="side-drawer">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Mission Navigation Drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">RAMANUJ // DIRECTORY</span>
+      <button class="drawer-close" id="drawer-close" aria-label="Close navigation drawer">✕</button>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Primary Views</div>
+      <div class="drawer-links">
+        <button class="drawer-link is-current" data-drawer-tab="overview"><span>01 Overview</span><span>#overview</span></button>
+        <button class="drawer-link" data-drawer-tab="updates"><span>02 Live Updates</span><span>T3.3-A</span></button>
+        <button class="drawer-link" data-drawer-tab="architecture"><span>03 Architecture</span><span>9-Stage</span></button>
+        <button class="drawer-link" data-drawer-tab="subsystems"><span>04 Subsystems</span><span>15 Shaders</span></button>
+        <button class="drawer-link" data-drawer-tab="media"><span>05 Media &amp; Social</span><span>Hub</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Overview Anchors</div>
+      <div class="drawer-links">
+        <button class="drawer-link" data-jump="ov-mission"><span>Active Mission: T3.3-A</span><span>02</span></button>
+        <button class="drawer-link" data-jump="ov-abi"><span>C11 ABI &amp; Scale</span><span>03</span></button>
+        <button class="drawer-link" data-jump="ov-track2"><span>Track 2 Simulation</span><span>04</span></button>
+        <button class="drawer-link" data-jump="ov-track3"><span>Track 3.1 &amp; 3.2</span><span>05</span></button>
+        <button class="drawer-link" data-jump="ov-tooling"><span>Presets &amp; Benchmarks</span><span>06</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">Tracked Milestones</div>
+      <button class="drawer-bookmarks" id="drawer-bookmarks-btn">
+        <span>BOOKMARKED DISPATCHES</span>
+        <span id="drawer-bookmark-count" class="tabular-nums">0</span>
+      </button>
+    </div>
+
+    <div>
+      <div class="drawer-section-label">XERV Ecosystem</div>
+      <div class="drawer-links">
+        <a class="drawer-link" href="https://xerv.netlify.app/" target="_blank" rel="noopener noreferrer"><span>XERV Portal</span><span>↗</span></a>
+        <a class="drawer-link" href="https://xerv.netlify.app/#crayon" target="_blank" rel="noopener noreferrer"><span>Crayon Tokenizer</span><span>↗</span></a>
+        <a class="drawer-link" href="https://xerv.netlify.app/#swades" target="_blank" rel="noopener noreferrer"><span>Swades Agent</span><span>↗</span></a>
+        <a class="drawer-link" href="https://xerv.netlify.app/#research" target="_blank" rel="noopener noreferrer"><span>Torus 0.5</span><span>↗</span></a>
+        <span class="drawer-link is-current"><span>Ramanuj Engine</span><span>ACTIVE</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <nav class="progress-rail" id="progress-rail" aria-label="Overview Section Progress">
+    <button class="rail-tick is-active" data-rail="ov-hero" aria-label="Section 1: Hero"><span class="rail-label">01 HERO</span><span class="rail-bar"></span></button>
+    <button class="rail-tick" data-rail="ov-mission" aria-label="Section 2: Active Mission"><span class="rail-label">02 T3.3-A</span><span class="rail-bar"></span></button>
+    <button class="rail-tick" data-rail="ov-abi" aria-label="Section 3: C11 ABI"><span class="rail-label">03 C11 ABI</span><span class="rail-bar"></span></button>
+    <button class="rail-tick" data-rail="ov-track2" aria-label="Section 4: Track 2"><span class="rail-label">04 TRACK 2</span><span class="rail-bar"></span></button>
+    <button class="rail-tick" data-rail="ov-track3" aria-label="Section 5: Track 3"><span class="rail-label">05 TRACK 3</span><span class="rail-bar"></span></button>
+    <button class="rail-tick" data-rail="ov-tooling" aria-label="Section 6: Benchmarks"><span class="rail-label">06 TOOLING</span><span class="rail-bar"></span></button>
+    <button class="rail-tick" data-rail="ov-footer" aria-label="Section 7: Channels"><span class="rail-label">07 DISPATCH</span><span class="rail-bar"></span></button>
+  </nav>
+
+  <main class="app-main">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="view-overview" class="tab-view is-active" aria-label="Overview">
+      <!-- BLOCK 01: HERO -->
+      <article class="ov-section" id="ov-hero">
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="ov-container">
+          <div class="kicker">BEETA-INC / XERV · C11 · LINUX-FIRST · VULKAN-FIRST</div>
+          <h1 class="display-hero">
+            RAMANUJ
+            <span class="muted-line">REAL-TIME SIMULATION WITHOUT ABSTRACTION TAX.</span>
+          </h1>
+          <div class="telemetry-strip tabular-nums" id="hero-telemetry">
+            91,133 LOC · 202 FILES · 58 C11 ABI HEADERS · 15 GLSL SHADERS · 20/21 TRACKS
+          </div>
+          <div class="cta-row">
+            <button class="btn-pill" data-go-tab="updates">OPEN LIVE UPDATES</button>
+            <button class="btn-pill btn-pill--ghost" data-go-tab="architecture">EXPLORE ARCHITECTURE</button>
+          </div>
+        </div>
+        <button class="scroll-chevron" data-jump="ov-mission" aria-label="Scroll to Active Mission">v</button>
+      </article>
+
+      <!-- BLOCK 02: CURRENT MISSION / LIVE EVENT HIGHLIGHT -->
+      <article class="ov-section" id="ov-mission">
+        <div class="ov-container">
+          <div class="split-grid">
+            <div class="col-6">
+              <div class="kicker"><span class="live-dot" aria-hidden="true"></span> ACTIVE MISSION · CURRENT DEVELOPMENT</div>
+              <h2 class="display-h2">T3.3-A <span>GPU-DRIVEN PIPELINE</span></h2>
+              <p class="lead-copy">
+                Vulkan TLSF allocator, sync2 render graph, SDL3 Wayland/X11 and Qt6 QVulkanInstance swapchains verified. Active sprint: migrating main_rp and shadow_rp to VK_KHR_dynamic_rendering and eliminating the synchronous blit wait fence (ENG-011).
+              </p>
+              <div class="cta-row">
+                <button class="btn-pill" data-deep-update="t3-3-a">VIEW MISSION LOG</button>
+                <button class="btn-pill btn-pill--ghost" data-deep-update="eng-011">INSPECT ENG-011 ↗</button>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="render-plate">
+                <canvas id="mission-canvas" aria-label="T3.3-A Vulkan Sync2 Pipeline Visualization"></canvas>
+                <span class="plate-corner">VULKAN 1.4 · SYNC2 · TLSF</span>
+                <span class="plate-stamp">T3.3-A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-chevron" data-jump="ov-abi" aria-label="Scroll to C11 ABI">v</button>
+      </article>
+
+      <!-- BLOCK 03: ENGINE BLUEPRINT & C11 ABI DISCIPLINE -->
+      <article class="ov-section" id="ov-abi">
+        <div class="ov-container">
+          <div class="split-grid">
+            <div class="col-6">
+              <div class="kicker">ARCHITECTURE INVARIANTS</div>
+              <h2 class="display-h2">C11 CORE <span>&amp; STABLE ABI</span></h2>
+              <p class="lead-copy">
+                Strict module isolation with zero OS, Vulkan, or Qt header leakage across subsystem boundaries. Headless simulation executes natively without a window or GPU.
+              </p>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Handle Model</span><span class="spec-val tabular-nums">{ uint32_t index; uint32_t generation; }</span></div>
+                <div class="spec-row"><span class="spec-key">ABI Versioning</span><span class="spec-val">struct_size-versioned descriptors · rmj_ prefix</span></div>
+                <div class="spec-row"><span class="spec-key">Boundary Isolation</span><span class="spec-val">OS: platform/linux · GPU: render/vulkan</span></div>
+                <div class="spec-row"><span class="spec-key">Compiler Gate</span><span class="spec-val">-std=c11 -Wall -Wextra -Wpedantic -Werror</span></div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="scale-card" id="scale-matrix-card">
+                <div class="kicker" style="margin-bottom: 12px;">LIVE CODEBASE SCALE MATRIX</div>
+                <div id="scale-matrix-rows"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-chevron" data-jump="ov-track2" aria-label="Scroll to Track 2">v</button>
+      </article>
+
+      <!-- BLOCK 04: TRACK 2 PRODUCTION SIMULATION SYSTEMS -->
+      <article class="ov-section" id="ov-track2">
+        <div class="ov-container">
+          <div class="kicker">TRACK 2 · 7 / 7 VERIFIED COMPLETE</div>
+          <h2 class="display-h2">PRODUCTION <span>SIMULATION</span></h2>
+          <div class="pill-bar" id="track2-pills" role="tablist" aria-label="Track 2 Subsystems">
+            <button class="filter-pill is-active" data-sub="world" role="tab" aria-selected="true">WORLD</button>
+            <button class="filter-pill" data-sub="physics" role="tab" aria-selected="false">PHYSICS</button>
+            <button class="filter-pill" data-sub="animation" role="tab" aria-selected="false">ANIMATION</button>
+            <button class="filter-pill" data-sub="ai" role="tab" aria-selected="false">AI / CROWD</button>
+            <button class="filter-pill" data-sub="vfx" role="tab" aria-selected="false">VFX</button>
+            <button class="filter-pill" data-sub="module" role="tab" aria-selected="false">HOT-RELOAD</button>
+            <button class="filter-pill" data-sub="audio" role="tab" aria-selected="false">AUDIO</button>
+          </div>
+          <div class="split-grid">
+            <div class="col-6">
+              <div class="hairline-panel" id="track2-detail"></div>
+            </div>
+            <div class="col-6">
+              <div class="render-plate">
+                <canvas id="track2-canvas" aria-label="Subsystem Schematic Visualization"></canvas>
+                <span class="plate-corner" id="track2-canvas-label">RMJ_WORLD // SECTOR STREAMING</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-chevron" data-jump="ov-track3" aria-label="Scroll to Track 3">v</button>
+      </article>
+
+      <!-- BLOCK 05: CINEMATICS & DIGITAL HUMANS -->
+      <article class="ov-section" id="ov-track3">
+        <div class="ov-container">
+          <div class="kicker">TRACK 3 · CINEMATICS &amp; CHARACTERS</div>
+          <h2 class="display-h2">SEQUENCER <span>&amp; DIGITAL HUMAN</span></h2>
+          <div class="dual-grid">
+            <div class="hairline-panel">
+              <span class="status-pill status-pill--done">T3.1 COMPLETE · 14/14 HARDENED</span>
+              <h3 class="dispatch-title" style="margin-top: 14px;">CUTSCENE SEQUENCER</h3>
+              <p class="dispatch-summary">
+                8 track types (Camera Rig/Cut, Transform, Animation, Facial, Audio, VFX, Event), Bezier &amp; Catmull-Rom curves, RSEQ v2 CRC-32 codec, runtime bindings, and Qt6 timeline with CurveEditorWidget and live camera preview.
+              </p>
+              <div class="dispatch-paths">
+                <span class="path-chip">rmj_sequencer</span>
+                <span class="path-chip">rmj_seq_binder</span>
+                <span class="path-chip">rmj_seq_runtime</span>
+                <span class="path-chip">SequencerPanel.cpp</span>
+              </div>
+            </div>
+            <div class="hairline-panel">
+              <span class="status-pill status-pill--done">T3.2 COMPLETE · 9/9 GATE PASSED</span>
+              <h3 class="dispatch-title" style="margin-top: 14px;">DIGITAL HUMAN PIPELINE</h3>
+              <p class="dispatch-summary">
+                Sparse morph targets, FACS + bilinear correctives, cross-rig retargeting, PBD cloth/hair, #usda 1.0 &amp; DNA v2/JSON import, GPU morph compute (&lt;1e-4 parity), skin SSS, eye refraction, and Marschner tessellated hair.
+              </p>
+              <div class="dispatch-paths">
+                <span class="path-chip">rmj_human</span>
+                <span class="path-chip">vk_human.c</span>
+                <span class="path-chip">morph_eval.comp</span>
+                <span class="path-chip">FacialRigPanel.cpp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-chevron" data-jump="ov-tooling" aria-label="Scroll to Tooling">v</button>
+      </article>
+
+      <!-- BLOCK 06: EMPIRICAL TOOLING, PRESETS & BENCHMARKS -->
+      <article class="ov-section" id="ov-tooling">
+        <div class="ov-container">
+          <div class="kicker">EMPIRICAL VERIFICATION</div>
+          <h2 class="display-h2">PRESETS <span>&amp; BENCHMARKS</span></h2>
+          <div class="pill-bar" id="preset-pills" role="tablist" aria-label="CMake Presets"></div>
+          <div class="cmd-box">
+            <div class="cmd-head-row" style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+              <span class="spec-key" id="preset-notes">Zero Vulkan/Qt dependencies. Pure C11 simulation runtime.</span>
+              <button class="btn-pill btn-pill--sm" id="copy-preset-btn" style="white-space:nowrap;">COPY COMMAND</button>
+            </div>
+            <pre class="cmd-lines" id="preset-cmd"></pre>
+          </div>
+
+          <div class="bench-grid" id="tools-grid"></div>
+          <p class="lead-copy" style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--ink-muted);">
+            Prerequisites: cmake &gt;= 3.22 · ninja · gcc or clang · ctest · glslangValidator + Vulkan/Qt6 for renderer &amp; editor targets.
+          </p>
+        </div>
+        <button class="scroll-chevron" data-jump="ov-footer" aria-label="Scroll to Footer">v</button>
+      </article>
+
+      <!-- BLOCK 07: FOOTER & TRANSMISSION -->
+      <article class="ov-section ov-section--compact" id="ov-footer">
+        <div class="ov-container">
+          <div class="kicker">DIRECT TRANSMISSION</div>
+          <h2 class="display-h2">OPEN SOURCE <span>SYSTEMS</span></h2>
+          <p class="lead-copy">
+            Ramanuj is developed in the open under GPL-3.0. Track ongoing Track 3.3 GPU-driven rendering work, inspect commits, or subscribe via RSS.
+          </p>
+          <div class="cta-row">
+            <button class="btn-pill" data-go-tab="updates">LIVE UPDATES HUB</button>
+            <button class="btn-pill btn-pill--ghost" data-go-tab="media">MEDIA &amp; CHANNELS</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: UPDATES -->
+    <section id="view-updates" class="tab-view" aria-label="Live Updates">
+      <div class="view-shell">
+        <div class="kicker"><span class="live-dot" aria-hidden="true"></span> MISSION DISPATCH LOG</div>
+        <h1 class="display-h2">LIVE <span>UPDATES</span></h1>
+
+        <div class="kpi-strip">
+          <div class="kpi-block"><div class="kpi-label">ACTIVE TRACK</div><div class="kpi-val" id="kpi-track">T3.3-A · GPU-Driven Rendering</div></div>
+          <div class="kpi-block"><div class="kpi-label">COMPLETION</div><div class="kpi-val tabular-nums" id="kpi-completion">20 / 21 Modules Verified</div></div>
+          <div class="kpi-block"><div class="kpi-label">ACTIVE ISSUE</div><div class="kpi-val" id="kpi-issue">ENG-011 · Blit Wait Fence</div></div>
+          <div class="kpi-block"><div class="kpi-label">REPO SYNC</div><div class="kpi-val" id="kpi-sync">LOCAL REPO SNAPSHOT</div></div>
+        </div>
+
+        <div class="updates-toolbar">
+          <div class="pill-bar" id="updates-filters" style="margin:0;" role="tablist" aria-label="Updates Filter"></div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <input type="search" id="updates-search" class="search-input" placeholder="Filter dispatches (/) e.g. ENG-011" aria-label="Search dispatches">
+            <a href="./feed.xml" class="btn-pill btn-pill--sm btn-pill--ghost">RSS FEED</a>
+            <a href="https://github.com/Electroiscoding/ramanuj" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--sm">WATCH GITHUB ↗</a>
+          </div>
+        </div>
+
+        <div id="visit-delta-banner" class="telemetry-strip" style="display:none; margin-top:16px;"></div>
+        <div class="dispatch-list" id="dispatch-list"></div>
+
+        <div style="margin-top: 56px;">
+          <div class="kicker">UPCOMING MISSION MANIFEST</div>
+          <h2 class="display-h2" style="font-size: 2rem;">TRACK 3.3 <span>QUEUE (B → F)</span></h2>
+          <div class="shader-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Phase</th><th>Capability</th><th>Target Scope</th><th>Status</th></tr>
+              </thead>
+              <tbody id="upcoming-queue-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARCHITECTURE -->
+    <section id="view-architecture" class="tab-view" aria-label="Architecture">
+      <div class="view-shell">
+        <div class="kicker">MODULAR DEPENDENCY SPINE</div>
+        <h1 class="display-h2">ENGINE <span>ARCHITECTURE</span></h1>
+        <p class="lead-copy">
+          Zero circular build dependencies across 21 CMake library targets. Click any layer in the 9-stage spine to inspect boundaries and ownership invariants.
+        </p>
+
+        <div class="spine-grid" id="spine-grid"></div>
+        <div class="hairline-panel" id="spine-inspector" style="margin-top: 16px;"></div>
+
+        <div class="dual-grid" style="margin-top: 32px;">
+          <div class="hairline-panel">
+            <div class="kicker">BOUNDARY ISOLATION MATRIX</div>
+            <div class="spec-list">
+              <div class="spec-row"><span class="spec-key">OS / POSIX</span><span class="spec-val">Isolated in src/platform/linux/</span></div>
+              <div class="spec-row"><span class="spec-key">Vulkan API</span><span class="spec-val">Isolated in src/render/vulkan/</span></div>
+              <div class="spec-row"><span class="spec-key">Qt6 Widgets</span><span class="spec-val">Isolated in editor/ (zero leak to rmj_editor)</span></div>
+              <div class="spec-row"><span class="spec-key">Headless Mode</span><span class="spec-val">Full sim runs with RMJ_BUILD_RENDERER=OFF</span></div>
+            </div>
+          </div>
+          <pre class="code-block" aria-label="C11 ABI Contract Example">
+<span class="cm">/* Public C11 ABI Contract: Opaque handles &amp; struct_size versioning */</span>
+<span class="kw">typedef struct</span> rmj_handle {
+    <span class="kw">uint32_t</span> index;
+    <span class="kw">uint32_t</span> generation;
+} rmj_handle;
+
+<span class="kw">typedef struct</span> rmj_vk_backend_desc {
+    <span class="kw">uint32_t</span> struct_size;       <span class="cm">/* sizeof(rmj_vk_backend_desc) */</span>
+    <span class="kw">uint32_t</span> abi_version;       <span class="cm">/* RMJ_ABI_VERSION */</span>
+    <span class="kw">uint32_t</span> frames_in_flight;  <span class="cm">/* clamped [2..4] */</span>
+    <span class="kw">bool</span>     enable_validation;
+} rmj_vk_backend_desc;
+          </pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUBSYSTEMS -->
+    <section id="view-subsystems" class="tab-view" aria-label="Subsystems and Shaders">
+      <div class="view-shell">
+        <div class="kicker">TECHNICAL DOSSIER</div>
+        <h1 class="display-h2">SUBSYSTEMS <span>&amp; SHADERS</span></h1>
+        <p class="lead-copy">
+          Complete registry of all 15 verified GLSL shaders (validated via glslangValidator + spirv-val) and the decoupled Qt6 editor shell.
+        </p>
+
+        <div style="margin-top: 32px;">
+          <div class="kicker">GLSL SHADER PIPELINE REGISTRY (15 / 15)</div>
+          <div class="shader-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Shader File</th><th>Stage</th><th>Pipeline Purpose</th></tr>
+              </thead>
+              <tbody id="shader-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+          <div class="kicker">DECOUPLED QT6 EDITOR SHELL (9 FILES)</div>
+          <div class="bench-grid" id="editor-panels-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MEDIA -->
+    <section id="view-media" class="tab-view" aria-label="Media and Channels">
+      <div class="view-shell">
+        <div class="kicker">CHANNELS &amp; VISUAL PLATES</div>
+        <h1 class="display-h2">MEDIA <span>&amp; ECOSYSTEM</span></h1>
+        <p class="lead-copy">
+          Official repositories, engineering dispatch feeds, XERV ecosystem portals, and procedural engine telemetry plates.
+        </p>
+
+        <div class="media-grid">
+          <a href="https://github.com/Electroiscoding/ramanuj" target="_blank" rel="noopener noreferrer" class="media-card">
+            <span class="kicker" style="margin:0;">GITHUB · FORK</span>
+            <strong>Electroiscoding/ramanuj</strong>
+            <span class="spec-key">Active development &amp; commits&nbsp;↗</span>
+          </a>
+          <a href="https://github.com/Beeta-inc/ramanuj" target="_blank" rel="noopener noreferrer" class="media-card">
+            <span class="kicker" style="margin:0;">GITHUB · UPSTREAM</span>
+            <strong>Beeta-inc/ramanuj</strong>
+            <span class="spec-key">Canonical upstream engine&nbsp;↗</span>
+          </a>
+          <a href="https://xerv.netlify.app/" target="_blank" rel="noopener noreferrer" class="media-card">
+            <span class="kicker" style="margin:0;">ECOSYSTEM</span>
+            <strong>XERV Portal</strong>
+            <span class="spec-key">Parent AI &amp; systems collective&nbsp;↗</span>
+          </a>
+          <a href="https://huggingface.co/Xerv-AI" target="_blank" rel="noopener noreferrer" class="media-card">
+            <span class="kicker" style="margin:0;">HUGGING FACE</span>
+            <strong>Xerv-AI Org</strong>
+            <span class="spec-key">Weights &amp; research releases&nbsp;↗</span>
+          </a>
+          <a href="./feed.xml" class="media-card">
+            <span class="kicker" style="margin:0;">RSS 2.0</span>
+            <strong>Mission Dispatch Feed</strong>
+            <span class="spec-key">Subscribe to T3.3 updates</span>
+          </a>
+          <a href="https://github.com/Electroiscoding/ramanuj/actions" target="_blank" rel="noopener noreferrer" class="media-card">
+            <span class="kicker" style="margin:0;">CI / CD</span>
+            <strong>GitHub Actions</strong>
+            <span class="spec-key">CMake + Ninja verification&nbsp;↗</span>
+          </a>
+          <a href="https://github.com/Beeta-inc/ramanuj/blob/main/docs/CAPABILITY_REGISTRY.md" target="_blank" rel="noopener noreferrer" class="media-card">
+            <span class="kicker" style="margin:0;">DOCS</span>
+            <strong>Capability Registry</strong>
+            <span class="spec-key">M0–M5 audited module map&nbsp;↗</span>
+          </a>
+          <a href="https://github.com/Beeta-inc/ramanuj/blob/main/docs/T3_3_RENDERING_SPEC.md" target="_blank" rel="noopener noreferrer" class="media-card">
+            <span class="kicker" style="margin:0;">SPEC</span>
+            <strong>T3.3 Rendering Spec</strong>
+            <span class="spec-key">GPU-driven &amp; virtualized geo&nbsp;↗</span>
+          </a>
+        </div>
+
+        <div class="dual-grid" style="margin-top: 36px;">
+          <div class="render-plate">
+            <canvas id="media-canvas-1" aria-label="PBR and CSM Frustum Plate"></canvas>
+            <span class="plate-corner">PBR + 4-CASCADE CSM FRUSTUM</span>
+          </div>
+          <div class="render-plate">
+            <canvas id="media-canvas-2" aria-label="GPU Curl Noise Particle Plate"></canvas>
+            <span class="plate-corner">VFX_SIM.COMP · 65K CURL FIELD</span>
+          </div>
+        </div>
+
+        <div class="hairline-panel" style="margin-top: 28px;">
+          <div class="kicker">BRAND &amp; PALETTE TOKENS (CLICK TO COPY)</div>
+          <div class="pill-bar" id="palette-copy-bar" style="margin-bottom:0;">
+            <button class="filter-pill" data-copy="#000000">VOID #000000</button>
+            <button class="filter-pill" data-copy="#070709">SURFACE #070709</button>
+            <button class="filter-pill" data-copy="#E87A35">TELEMETRY #E87A35</button>
+            <button class="filter-pill" data-copy="#34D399">VERIFIED #34D399</button>
+            <a href="./assets/wordmark.svg" download="ramanuj-wordmark.svg" class="filter-pill">DOWNLOAD WORDMARK SVG</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>RAMANUJ © 2027 · BEETA-INC / XERV · GPL-3.0</span>
+      <div class="footer-links">
+        <button data-go-tab="overview">OVERVIEW</button>
+        <button data-go-tab="updates">UPDATES</button>
+        <button data-go-tab="architecture">ARCHITECTURE</button>
+        <button data-go-tab="subsystems">SUBSYSTEMS</button>
+        <button data-go-tab="media">MEDIA</button>
+        <a href="https://xerv.netlify.app/" target="_blank" rel="noopener noreferrer">XERV</a>
+        <a href="https://github.com/Electroiscoding/ramanuj" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a href="./feed.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./scripts/visuals.js"></script>
+  <script src="./scripts/architecture.js"></script>
+  <script src="./scripts/updates.js"></script>
+  <script src="./scripts/app.js"></script>
+</body>
+</html>

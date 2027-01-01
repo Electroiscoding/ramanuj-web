@@ -1,0 +1,421 @@
+{
+  "generated_at": "2027-01-01T16:50:43Z",
+  "active_track": "T3.3-A \u00b7 GPU-Driven Rendering",
+  "completion": "20 / 21 Modules Verified (95.2%)",
+  "active_issue": "ENG-011 \u00b7 Blit Wait Fence Removal",
+  "dispatches": [
+    {
+      "id": "t3-3-a",
+      "code": "T3.3-A",
+      "status": "IN PROGRESS",
+      "category": "ACTIVE / T3.3",
+      "date": "2027-01-01",
+      "title": "GPU-Driven Pipeline & Production Rendering Foundation",
+      "summary": "O(1) TLSF VRAM allocator, sync2 Render Graph barriers, SDL3 Wayland/X11 & Qt6 QVulkanInstance swapchains, and zero-readback GPU VFX indirect draw verified.",
+      "paths": [
+        "src/render/vulkan/vk_alloc.c",
+        "src/render/vulkan/vk_render_graph.c",
+        "src/render/vulkan/vk_swapchain.c",
+        "src/platform/sdl3/sdl3_window.c",
+        "editor/ViewportWidget.cpp"
+      ],
+      "checklist": [
+        {
+          "item": "O(1) TLSF GPU allocator (FL=24/SL=16, 8 per-tag budgets, 5120/5120 ops)",
+          "done": true
+        },
+        {
+          "item": "Live sync2 Render Graph + zero-readback GPU VFX vkCmdDrawIndirect",
+          "done": true
+        },
+        {
+          "item": "SDL3 Wayland (800x450) & X11 (640x360) swapchains SyncVal clean",
+          "done": true
+        },
+        {
+          "item": "Qt6 QWindow + QVulkanInstance Wayland lifecycle verified",
+          "done": true
+        },
+        {
+          "item": "Migrate main_rp / shadow_rp onto VK_KHR_dynamic_rendering",
+          "done": false
+        },
+        {
+          "item": "Eliminate synchronous blit wait fence (ENG-011)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "eng-011",
+      "code": "ENG-011",
+      "status": "IN PROGRESS",
+      "category": "ISSUES",
+      "date": "2027-01-01",
+      "title": "Eliminate Synchronous Blit Wait Fence & Complete Dynamic Rendering",
+      "summary": "Native windowed presentation verified on SDL3 and Qt6 Wayland; remaining P1 work removes the synchronous blit wait fence and migrates main_rp/shadow_rp to vkCmdBeginRendering.",
+      "paths": [
+        "src/render/vulkan/vk_swapchain.c",
+        "src/render/vulkan/vk_pipeline.c",
+        "src/render/vulkan/vk_render_graph.c"
+      ],
+      "checklist": [
+        {
+          "item": "rmj_vk_surface_provider abstract vtable (zero Vk*/Qt/OS leaks)",
+          "done": true
+        },
+        {
+          "item": "SyncVal-clean acquire barrier (TRANSFER_BIT)",
+          "done": true
+        },
+        {
+          "item": "Migrate pbr/shadow/human passes to dynamicRendering",
+          "done": false
+        },
+        {
+          "item": "Remove synchronous blit wait fence for fully overlapped frames",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "t3-2",
+      "code": "T3.2",
+      "status": "COMPLETE",
+      "category": "DIGITAL HUMAN",
+      "date": "2026-12-29",
+      "title": "Digital Human Pipeline & 9/9 Final Integration Gate",
+      "summary": "Sparse morph targets, FACS + correctives, cross-rig retargeting, PBD cloth/hair, #usda 1.0 & DNA v2/JSON import, GPU morph compute, skin SSS, eye refraction, and Marschner hair.",
+      "paths": [
+        "include/ramanuj/human/digital_human.h",
+        "src/render/vulkan/vk_human.c",
+        "shaders/morph_eval.comp",
+        "shaders/skin_sss.frag",
+        "shaders/eye_refract.frag",
+        "shaders/hair_marschner.frag"
+      ],
+      "checklist": [
+        {
+          "item": "CPU/GPU morph parity < 1e-4 verified on RX 550",
+          "done": true
+        },
+        {
+          "item": "Catmull-Rom quad-patch hair tessellation + Marschner shader",
+          "done": true
+        },
+        {
+          "item": "FacialRigPanel Qt6 UI + Sequencer facial key sync",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "t3-1",
+      "code": "T3.1",
+      "status": "COMPLETE",
+      "category": "RENDERING",
+      "date": "2026-12-29",
+      "title": "Sequencer & Cutscene Editor (14/14 Hardened)",
+      "summary": "8 track types, Bezier/cubic curves, RSEQ v2 CRC-32 codec, runtime anim/FACS/audio/VFX bridges, 64-snapshot Undo/Redo, CurveEditorWidget, and Preview Cam override.",
+      "paths": [
+        "src/sequencer/sequencer.c",
+        "src/sequencer/seq_binder.c",
+        "src/sequencer/seq_runtime.c",
+        "editor/SequencerPanel.cpp"
+      ],
+      "checklist": [
+        {
+          "item": "cutscene_render.unit clean across all 6 CMake presets",
+          "done": true
+        },
+        {
+          "item": "Qt6 offscreen --smoke-test verified with 0 leaks",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "eng-001-003",
+      "code": "PHYSICS B3",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2027-01-01",
+      "title": "Coupled 3x3/2x2 Joint Solvers, XPBD, AVL DBVT & Ackermann Vehicles",
+      "summary": "Closed ENG-001, ENG-002, and ENG-003: coupled double-precision block solvers, warm-starting, XPBD compliance, AVL-balanced DBVT (10k bodies, h=16), and zero-alloc debug draw.",
+      "paths": [
+        "src/physics/physics.c",
+        "src/physics/bvh.c",
+        "tests/test_physics_b3.c",
+        "tools/rmj_physics_bench.c"
+      ],
+      "checklist": [
+        {
+          "item": "1:50 10-link chain settled 0.0106 m; 100:1 stack verified",
+          "done": true
+        },
+        {
+          "item": "Allocator fault-injection sweeps with 0 leaks",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "t2-7-b4",
+      "code": "B4 AUDIO",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2027-01-01",
+      "title": "HRTF Binaural Audio, RFC 9639 FLAC/OGG & PipeWire/ALSA Threads",
+      "summary": "Closed ENG-022: Woodworth ITD + Brown-Duda head-shadowing HRTF, lock-free SPSC ring buffer, C11 atomic seqlock, PipeWire-Pulse & ALSA backends, and physics occlusion bridge.",
+      "paths": [
+        "src/audio/audio_hrtf.c",
+        "src/audio/audio_codec.c",
+        "src/audio/audio_device.c",
+        "src/audio/audio_bridge.c"
+      ],
+      "checklist": [
+        {
+          "item": "audio.unit & audio_b4.unit pass across all 6 presets",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "commit-52f9542",
+      "code": "52f9542",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2027-01-01",
+      "title": "physics(b3): coupled 3x3/2x2 solvers, XPBD, AVL DBVT, Ackermann/drivetrain, debug draw & deep-audit fixes",
+      "summary": "Commit 52f9542 by Beeta-inc on 2027-01-01. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/52f9542"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-ffbb7e1",
+      "code": "ffbb7e1",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2027-01-01",
+      "title": "B4 Audio: fix deep-audit findings (HRTF, C11 seqlock, FLAC UB, WAV, device races)",
+      "summary": "Commit ffbb7e1 by Beeta-inc on 2027-01-01. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/ffbb7e1"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-597c50a",
+      "code": "597c50a",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2026-12-31",
+      "title": "B4 Audio WIP: HRTF, FLAC/OGG codecs & streaming, ring buffer, PipeWire-Pulse/ALSA threads, occlusion bridge",
+      "summary": "Commit 597c50a by Beeta-inc on 2026-12-31. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/597c50a"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-d24f245",
+      "code": "d24f245",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2026-12-31",
+      "title": "Fix B1/B2/module audit findings: enum ABI, DDC scan/evict, glTF rollback/pruning, brush f64, try_destroy",
+      "summary": "Commit d24f245 by Beeta-inc on 2026-12-31. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/d24f245"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-fdaec51",
+      "code": "fdaec51",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2026-12-31",
+      "title": "Phase B (B1+B2 limitation closure): cross-session DDC LRU, BC1_RGB, sub-asset pruning, O(N) compaction, terrain pager & sculpting brush",
+      "summary": "Commit fdaec51 by Beeta-inc on 2026-12-31. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/fdaec51"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-7f5bd74",
+      "code": "7f5bd74",
+      "status": "COMPLETE",
+      "category": "SIMULATION",
+      "date": "2026-12-31",
+      "title": "Phase B (B2): add terrain payloads, sector deltas, in-flight reservations, floating origin, bridge, and audit fixes",
+      "summary": "Commit 7f5bd74 by Beeta-inc on 2026-12-31. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/7f5bd74"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-19eb3a2",
+      "code": "19eb3a2",
+      "status": "COMPLETE",
+      "category": "INFRA & ABI",
+      "date": "2026-12-31",
+      "title": "Phase B (B1 hardening): add BC1/3/4/5/7 encoders, KTX2 DFD/ZLIB/alignment, editor DB/DDC/async glTF, and fix audit findings",
+      "summary": "Commit 19eb3a2 by Beeta-inc on 2026-12-31. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/19eb3a2"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-4acbaee",
+      "code": "4acbaee",
+      "status": "COMPLETE",
+      "category": "INFRA & ABI",
+      "date": "2026-12-31",
+      "title": "Phase B (Order 2): add .rmjtex v2/KTX2, DDC cache, asset dependency/provenance DB, and async import queue",
+      "summary": "Commit 4acbaee by Beeta-inc on 2026-12-31. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/4acbaee"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-d44d6a8",
+      "code": "d44d6a8",
+      "status": "COMPLETE",
+      "category": "INFRA & ABI",
+      "date": "2026-12-31",
+      "title": "Finish PA-008 cleanup safety and ENG-010 editor multi-asset glTF scene cooking",
+      "summary": "Commit d44d6a8 by Beeta-inc on 2026-12-31. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/d44d6a8"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-31c3861",
+      "code": "31c3861",
+      "status": "COMPLETE",
+      "category": "INFRA & ABI",
+      "date": "2026-12-30",
+      "title": "Phase B (0-1): propagate PA-008 cleanup errors and add multi-primitive glTF scene import (ENG-010)",
+      "summary": "Commit 31c3861 by Beeta-inc on 2026-12-30. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/31c3861"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-f18118c",
+      "code": "f18118c",
+      "status": "COMPLETE",
+      "category": "RENDERING",
+      "date": "2026-12-30",
+      "title": "Phase A Batches 2-4: harden hot-reload, sequencer, editor, physics, world, assets, anim, human, audio, AI, and VFX (PA-008..PA-022)",
+      "summary": "Commit f18118c by Beeta-inc on 2026-12-30. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/f18118c"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-1007cf9",
+      "code": "1007cf9",
+      "status": "COMPLETE",
+      "category": "INFRA & ABI",
+      "date": "2026-12-30",
+      "title": "Phase A Batch 1: fix core/jobs/ecs/reflect/assets/usda P0 & P1 memory/safety bugs",
+      "summary": "Commit 1007cf9 by Beeta-inc on 2026-12-30. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/1007cf9"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-aa325cc",
+      "code": "aa325cc",
+      "status": "COMPLETE",
+      "category": "RENDERING",
+      "date": "2026-12-29",
+      "title": "T3.3-A: fix Qt6 Wayland QWindow swapchain lifecycle and surface teardown ordering",
+      "summary": "Commit aa325cc by Beeta-inc on 2026-12-29. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/aa325cc"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-7407dc6",
+      "code": "7407dc6",
+      "status": "COMPLETE",
+      "category": "RENDERING",
+      "date": "2026-12-29",
+      "title": "T3.3-A: validate SDL3 swapchain on Wayland/X11 and fix acquire barrier stage",
+      "summary": "Commit 7407dc6 by Beeta-inc on 2026-12-29. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/7407dc6"
+      ],
+      "checklist": [],
+      "is_commit": true
+    },
+    {
+      "id": "commit-48f4c10",
+      "code": "48f4c10",
+      "status": "COMPLETE",
+      "category": "RENDERING",
+      "date": "2026-12-29",
+      "title": "T3.3-A: production rendering foundation, TLSF allocator, swapchain & live VFX indirect pass",
+      "summary": "Commit 48f4c10 by Beeta-inc on 2026-12-29. Verified in local repository history.",
+      "paths": [
+        "https://github.com/Electroiscoding/ramanuj/commit/48f4c10"
+      ],
+      "checklist": [],
+      "is_commit": true
+    }
+  ],
+  "upcoming_queue": [
+    {
+      "id": "T3.3-B",
+      "title": "GPU-Driven Geometry",
+      "scope": "Meshlets, indirect drawing, visibility buffer & GPU culling"
+    },
+    {
+      "id": "T3.3-C",
+      "title": "Virtualized Geometry",
+      "scope": "Cluster DAG hierarchies, .rmjvg streaming, residency & fine-grained LOD"
+    },
+    {
+      "id": "T3.3-D",
+      "title": "Advanced Lighting",
+      "scope": "Clustered forward+, VSM/PCSS, DDGI / screen-space GI & optional hardware RT"
+    },
+    {
+      "id": "T3.3-E",
+      "title": "Atmosphere & Volumetrics",
+      "scope": "Rayleigh/Mie sky, froxel fog, volumetric clouds & water rendering"
+    },
+    {
+      "id": "T3.3-F",
+      "title": "Rendering Optimisation",
+      "scope": "Temporal rendering, adaptive quality, vkCmdWriteTimestamp profiling & scalability"
+    }
+  ]
+}
